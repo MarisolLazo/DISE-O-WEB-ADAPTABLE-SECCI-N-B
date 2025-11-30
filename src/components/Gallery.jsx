@@ -39,46 +39,46 @@ function Gallery() {
   ];
 
   return (
-    <section className="py-4 md:py-10 bg-white">
-      <div className="container mx-auto px-4 max-w-7xl">
+    <section className="py-4 bg-white md:py-10">
+      <div className="container px-4 mx-auto max-w-7xl">
 
         {/* Header -*/}
-        <div className="text-center mb-12">
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
+        <div className="mb-12 text-center">
+          <h2 className="mb-3 text-2xl font-bold text-gray-900 md:text-3xl">
             Nuestro Trabajo en Acción
           </h2>
-          <p className="text-base text-gray-600 max-w-2xl mx-auto">
+          <p className="max-w-2xl mx-auto text-base text-gray-600">
             Descubre cómo transformamos negocios con soluciones innovadoras
           </p>
         </div>
 
         {/* Masonry Grid  */}
-        <div className="columns-1 md:columns-2 lg:columns-3 gap-5 space-y-5">
+        <div className="gap-5 space-y-5 columns-1 md:columns-2 lg:columns-3">
           {images.map((image) => (
             <div
               key={image.id}
-              className="break-inside-avoid mb-5"
+              className="mb-5 break-inside-avoid"
             >
-              <div className="relative overflow-hidden rounded-xl shadow-md group cursor-pointer hover:shadow-xl transition-all duration-500">
+              <div className="relative overflow-hidden transition-all duration-500 shadow-md cursor-pointer rounded-xl group hover:shadow-xl">
 
                 {/* Imagen */}
-                <div className="aspect-3/4 overflow-hidden rounded-xl group">
+                <div className="overflow-hidden aspect-3/4 rounded-xl group">
                   <img
                     src={image.imageUrl}
                     alt={`${image.category} - ${image.description}`}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+                    className="object-cover w-full h-full transition-transform duration-700 ease-out group-hover:scale-110"
                     loading="lazy"
                     decoding="async"
                   />
                 </div>
 
                 {/* Overlay - Más sutil */}
-                <div className="absolute inset-0 bg-linear--to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-end justify-start p-5">
-                  <div className="transform translate-y-8 group-hover:translate-y-0 transition-transform duration-500 delay-100">
-                    <h3 className="text-white text-lg font-bold mb-1">
+                <div className="absolute inset-0 flex items-end justify-start p-5 transition-all duration-500 opacity-0 bg-linear--to-t from-black/80 via-black/20 to-transparent group-hover:opacity-100">
+                  <div className="transition-transform duration-500 delay-100 transform translate-y-8 group-hover:translate-y-0">
+                    <h3 className="mb-1 text-lg font-bold text-white">
                       {image.category}
                     </h3>
-                    <p className="text-gray-200 mb-3 text-xs">
+                    <p className="mb-3 text-xs text-gray-200">
                       {image.description}
                     </p>
                     <button className="bg-white text-gray-900 hover:bg-gray-100 px-4 py-1.5 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg text-xs">
@@ -99,13 +99,13 @@ function Gallery() {
         </div>
 
         {/* Call to Action - Más compacto */}
-        <div className="text-center mt-12">
-          <div className="bg-linear-to-r from-blue-50 to-purple-50 rounded-xl px-5 py-5">
+        <div className="mt-12 text-center">
+          <div className="px-5 py-5 bg-linear-to-r from-blue-50 to-purple-50 rounded-xl">
             <div className="max-w-2xl mx-auto">
-              <h3 className="text-xl font-bold text-gray-900 mb-3">
+              <h3 className="mb-3 text-xl font-bold text-gray-900">
                 ¿Listo para transformar tu negocio?
               </h3>
-              <p className="text-sm text-gray-600 mb-5">
+              <p className="mb-5 text-sm text-gray-600">
                 Agenda una demostración personalizada y descubre cómo podemos ayudarte
               </p>
               <button className="bg-linear-to-r from-blue-600 to-purple-600 text-white px-6 py-2.5 rounded-full font-semibold hover:from-blue-700 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 shadow-lg text-sm">

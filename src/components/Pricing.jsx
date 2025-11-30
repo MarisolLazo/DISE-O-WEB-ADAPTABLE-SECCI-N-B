@@ -40,25 +40,37 @@ function Pricing() {
         "Manager Dedicado"
       ],
       popular: false
-    }
+    },
+    // INICIO: CUARTO PLAN AGREGADO 
+    {
+      name: "Startup",
+      price: "$15",
+      period: "/mes",
+      features: [
+        "3 Usuarios",
+        "20 GB Almacenamiento",
+        "Soporte por Email"
+      ],
+      popular: false,
+    } // FIN: CUARTO PLAN AGREGADO
   ];
 
   return (
-    <section className="py-16 md:py-16 bg-gray-900 text-white">
-      <div className="container mx-auto px-4 max-w-7xl">
+    <section className="py-16 text-white bg-gray-900 md:py-16">
+      <div className="container px-4 mx-auto max-w-7xl">
 
         {/* Header */}
-        <div className="text-center mb-12">
-          <h2 className="text-2xl md:text-3xl font-bold mb-3">
+        <div className="mb-12 text-center">
+          <h2 className="mb-3 text-2xl font-bold md:text-3xl">
             Planes para cada necesidad
           </h2>
-          <p className="text-sm text-gray-400 max-w-2xl mx-auto">
+          <p className="max-w-2xl mx-auto text-sm text-gray-400">
             Elige el plan perfecto para tu equipo
           </p>
         </div>
 
         {/* Cards de Pricing */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div className="grid max-w-5xl grid-cols-1 gap-6 mx-auto md:grid-cols-2 lg:grid-cols-4">
           {plans.map((plan, index) => (
             <div
               key={index}
@@ -70,15 +82,15 @@ function Pricing() {
             >
               {/* Badge Popular */}
               {plan.popular && (
-                <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                  <span className="bg-yellow-400 text-gray-900 px-3 py-1 rounded-full text-xs font-bold">
+                <div className="absolute transform -translate-x-1/2 -top-3 left-1/2">
+                  <span className="px-3 py-1 text-xs font-bold text-gray-900 bg-yellow-400 rounded-full">
                     Más Popular
                   </span>
                 </div>
               )}
 
               {/* Nombre del Plan */}
-              <h3 className="text-xl font-bold mb-2">
+              <h3 className="mb-2 text-xl font-bold">
                 {plan.name}
               </h3>
 
@@ -87,7 +99,7 @@ function Pricing() {
                 <span className="text-4xl font-bold">
                   {plan.price}
                 </span>
-                <span className="text-gray-400 text-sm">
+                <span className="text-sm text-gray-400">
                   {plan.period}
                 </span>
               </div>
@@ -121,8 +133,8 @@ function Pricing() {
         </div>
 
         {/* Nota de pie - CENTRADA */}
-          <div className="py-4 md:py-4 text-center mt-10">
-          <p className="text-xs text-gray-400 max-w-xl mx-auto">
+          <div className="py-4 mt-10 text-center md:py-4">
+          <p className="max-w-xl mx-auto text-xs text-gray-400">
             Todos los planes incluyen 14 días de prueba gratis. Sin tarjeta de crédito requerida.
           </p>
         </div>
